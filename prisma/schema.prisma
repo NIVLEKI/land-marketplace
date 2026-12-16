@@ -1,0 +1,119 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  ADMIN
+  AGENT
+  OWNER
+  BUYER
+}
+
+enum PropertyStatus {
+  PENDING      // submitted, not yet verified/approved
+  AVAILABLE
+  UNDER_OFFER
+  SOLD
+}
+
+enum TitleType {
+  TITLE_DEED
+  LEASE
+  ALLOTMENT_LETTER
+  OTHER
+}
+
+enum BookingStatus {
+  REQUESTED
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String?  @unique
+  phone     String?
+  role      Role     @default(BUYER)
+  createdAt DateTime @default(now())
+
+  properties Property[] @relation("OwnerProperties")
+}
+
+model Property {
+  id          String         @id @default(cuid())
+  slug        String         @unique
+  title       String
+  description String
+  county      String
+  area        String         // e.g. Chinga, Muirungi
+  town        String         // e.g. Othaya
+  sizeAcres   Float
+  titleType   TitleType
+  status      PropertyStatus @default(PENDING)
+
+  // Pricing: only publicPrice is ever shown to buyers.
+  ownerPrice Int // what the owner receives (KES)
+  commission Int // our fee (KES)
+  publicPrice Int // ownerPrice + commission, computed on save
+
+  // Approximate public pin. Exact location is released after a booking is confirmed.
+  latApprox Float
+  lngApprox Float
+
+  verified     Boolean   @default(false)
+  verifiedAt   DateTime?
+  visitReport  String?   // access road, water, power, beacons, neighbours
+  isDemo       Boolean   @default(false)
+
+  ownerId   String?
+  owner     User?    @relation("OwnerProperties", fields: [ownerId], references: [id])
+  images    PropertyImage[]
+  bookings  VisitBooking[]
+  inquiries Inquiry[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, county, area])
+}
+
+model PropertyImage {
+  id         String   @id @default(cuid())
+  url        String
+  caption    String?
+  sortOrder  Int      @default(0)
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+}
+
+model VisitBooking {
+  id         String        @id @default(cuid())
+  propertyId String
+  property   Property      @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  buyerName  String
+  buyerPhone String
+  buyerEmail String?
+  visitDate  DateTime
+  status     BookingStatus @default(REQUESTED)
+  // Proof we introduced this buyer to this property
+  acceptedTerms Boolean    @default(false)
+  createdAt  DateTime      @default(now())
+}
+
+model Inquiry {
+  id         String   @id @default(cuid())
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  name       String
+  phone      String
+  message    String
+  createdAt  DateTime @default(now())
+}

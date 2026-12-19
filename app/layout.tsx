@@ -36,10 +36,10 @@ export default function RootLayout({
             </Link>
             <nav className="flex gap-6 text-sm font-medium text-[#F7F3E8]">
               <Link href="/properties" className="hover:text-[#8FD19E]">
-                Browse land
+                Browse our available land
               </Link>
               <Link href="/#how-it-works" className="hover:text-[#8FD19E]">
-                How it works
+                How we do it.
               </Link>
             </nav>
           </div>
@@ -47,7 +47,7 @@ export default function RootLayout({
         <main>{children}</main>
         <footer className="mt-16 bg-[#111111] py-8 text-sm text-[#CFC9B6]">
           <div className="mx-auto max-w-6xl px-4">
-            Demo build. All listings shown are fictional test data.
+            Mr Peter Macharia, this is a Demo build. All listings shown are fictional test data. Also allow me more time to enable a smooth development phase without destructions.
           </div>
         </footer>
       </body>

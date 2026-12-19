@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { isAdmin } from "@/lib/auth";
 import { supabaseAdmin, PHOTO_BUCKET } from "@/lib/supabase";
 
 export const runtime = "nodejs";
@@ -16,9 +17,8 @@ function back(req: Request, message: string, kind: "ok" | "error") {
 export async function POST(req: Request) {
   const form = await req.formData();
 
-  const password = String(form.get("password") ?? "");
-  if (!process.env.ADMIN_PASSWORD || password !== process.env.ADMIN_PASSWORD) {
-    return back(req, "Wrong password", "error");
+  if (!(await isAdmin())) {
+    return back(req, "Please log in again", "error");
   }
 
   const slug = String(form.get("slug") ?? "");

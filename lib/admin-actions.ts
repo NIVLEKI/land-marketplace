@@ -1,4 +1,4 @@
-\"use server";
+"use server";
 
 import { redirect } from "next/navigation";
 import type { BookingStatus, PropertyStatus, TitleType } from "@prisma/client";

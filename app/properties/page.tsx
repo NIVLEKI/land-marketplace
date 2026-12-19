@@ -109,7 +109,7 @@ export default async function PropertiesPage({
 
       {properties.length === 0 ? (
         <div className="mt-4 rounded-lg border border-[#E0D9C5] bg-[#FFFCF4] p-8 text-center">
-          <p className="font-medium">No plots match these filters.</p>
+          <p className="font-medium">Ooops!! No plots match these filters.</p>
           <Link
             href="/properties"
             className="mt-2 inline-block text-sm text-[#1B4D2E] underline"

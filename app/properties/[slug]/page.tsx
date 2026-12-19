@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma, publicPropertySelect } from "@/lib/prisma";
 import { formatKES, formatSize, titleLabels } from "@/lib/format";
+import Gallery from "@/components/Gallery";
 
 export const dynamic = "force-dynamic";
 
@@ -43,18 +44,7 @@ export default async function PropertyPage({
             {property.area}, {property.town}, {property.county} County
           </p>
 
-          <div className="mt-6 grid aspect-[16/9] place-items-center rounded-lg border border-[#E0D9C5] bg-[#DDE8D3] text-sm text-[#55584F]">
-            {property.images.length > 0 ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={property.images[0].url}
-                alt={property.images[0].caption ?? property.title}
-                className="h-full w-full rounded-lg object-cover"
-              />
-            ) : (
-              "Photos and drone video appear here"
-            )}
-          </div>
+          <Gallery images={property.images} title={property.title} />
 
           <dl className="mt-6 grid grid-cols-2 gap-4 rounded-lg border border-[#E0D9C5] bg-[#FFFCF4] p-5 md:grid-cols-4">
             <div>

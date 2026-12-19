@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PropertyCard from "@/components/PropertyCard";
 import ComingSoon from "@/components/ComingSoon";
+
 import { prisma, publicPropertySelect } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";

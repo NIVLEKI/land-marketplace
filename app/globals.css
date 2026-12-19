@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
+@theme {
+  --color-cream: #f7f3e8;
+  --color-sand: #eee8d6;
+  --color-line: #d9d1bc;
+  --color-forest: #1b4d2e;
+  --color-deep: #14391f;
+  --color-leaf: #2f7d4a;
+  --color-mint: #dde8d3;
+  --color-pale: #d5e3d8;
+  --color-glow: #8fd19e;
+  --color-ink: #111111;
+  --color-muted: #4a4d44;
+}
+
+/* Light theme only, so text never turns pale on a phone that is in dark mode */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background: var(--color-cream);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-forest);
+  color: var(--color-cream);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 2px;
+}
+
+header :focus-visible,
+footer :focus-visible {
+  outline-color: var(--color-cream);
+}
+
+input,
+select,
+textarea {
+  font-size: 1rem;
+  color: var(--color-ink);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #85877b;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--color-forest);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

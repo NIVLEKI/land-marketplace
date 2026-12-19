@@ -6,22 +6,22 @@ import { formatKES, formatSize, titleLabels } from "@/lib/format";
 function ContourPlaceholder() {
   return (
     <svg
-      viewBox="0 0 400 240"
+      viewBox="0 0 400 300"
       className="h-full w-full"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
     >
-      <rect width="400" height="240" fill="#DDE8D3" />
-      {[18, 38, 60, 84, 110, 138].map((r, i) => (
+      <rect width="400" height="300" fill="#DDE8D3" />
+      {[20, 42, 66, 92, 120, 150].map((r, i) => (
         <ellipse
           key={r}
-          cx={150 + i * 6}
-          cy={130}
+          cx={170 + i * 6}
+          cy={160}
           rx={r * 1.9}
           ry={r}
           fill="none"
-          stroke="#2F7D4A"
-          strokeOpacity={0.45 - i * 0.05}
+          stroke="#1B4D2E"
+          strokeOpacity={0.5 - i * 0.06}
           strokeWidth="1.5"
         />
       ))}
@@ -31,14 +31,15 @@ function ContourPlaceholder() {
 
 export default function PropertyCard({ property }: { property: PublicProperty }) {
   const photo = property.images[0];
+  const photoCount = property.images.length;
   const underOffer = property.status === "UNDER_OFFER";
 
   return (
     <Link
       href={`/properties/${property.slug}`}
-      className="group block overflow-hidden rounded-lg border border-[#E0D9C5] bg-[#FFFCF4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D2E]"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-sand transition-colors hover:border-forest"
     >
-      <div className="relative aspect-[5/3] bg-[#DDE8D3]">
+      <div className="relative aspect-[4/3] overflow-hidden bg-mint">
         {photo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -49,36 +50,79 @@ export default function PropertyCard({ property }: { property: PublicProperty })
         ) : (
           <ContourPlaceholder />
         )}
-        <div className="absolute left-3 top-3 flex gap-2">
+
+        <div className="absolute left-3 top-3 flex flex-wrap gap-2">
           {property.verified && (
-            <span className="rounded bg-[#1B4D2E] px-2 py-1 text-xs font-semibold text-white">
+            <span className="inline-flex items-center gap-1 rounded-full bg-forest px-2.5 py-1 text-xs font-semibold text-cream">
+              <svg
+                viewBox="0 0 16 16"
+                className="h-3.5 w-3.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <path d="M3 8.5l3.2 3L13 4.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
               Visited and verified
             </span>
           )}
           {underOffer && (
-            <span className="rounded bg-[#111111] px-2 py-1 text-xs font-semibold text-[#F7F3E8]">
+            <span className="rounded-full bg-ink px-2.5 py-1 text-xs font-semibold text-cream">
               Under offer
             </span>
           )}
         </div>
+
+        {photoCount > 1 && (
+          <span className="absolute bottom-3 left-3 rounded-full bg-ink/75 px-2.5 py-1 text-xs font-medium text-cream">
+            {photoCount} photos
+          </span>
+        )}
         {property.isDemo && (
-          <span className="absolute bottom-3 right-3 rounded bg-[#FFFCF4]/90 px-2 py-1 text-xs text-[#55584F]">
+          <span className="absolute bottom-3 right-3 rounded-full bg-cream/90 px-2.5 py-1 text-xs font-medium text-muted">
             Demo listing
           </span>
         )}
       </div>
 
-      <div className="space-y-2 p-4">
-        <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold leading-snug group-hover:text-[#2F7D4A]">
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="line-clamp-2 font-[family-name:var(--font-display)] text-lg font-semibold leading-snug text-ink group-hover:text-forest">
           {property.title}
         </h3>
-        <p className="text-sm text-[#55584F]">
-          {property.area}, {property.town} | {formatSize(property.sizeAcres)} |{" "}
-          {titleLabels[property.titleType]}
+
+        <p className="mt-1.5 flex items-center gap-1.5 text-sm text-muted">
+          <svg
+            viewBox="0 0 16 16"
+            className="h-4 w-4 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            aria-hidden="true"
+          >
+            <path d="M8 14.5s4.5-4.1 4.5-7.6A4.5 4.5 0 003.5 6.9C3.5 10.4 8 14.5 8 14.5z" />
+            <circle cx="8" cy="6.8" r="1.6" />
+          </svg>
+          {property.area}, {property.town}
         </p>
-        <p className="pt-1 text-xl font-bold text-[#1B4D2E]">
-          {formatKES(property.publicPrice)}
-        </p>
+
+        <div className="mt-3 flex flex-wrap gap-2">
+          <span className="rounded-full border border-line bg-cream px-2.5 py-1 text-xs font-medium text-ink">
+            {formatSize(property.sizeAcres)}
+          </span>
+          <span className="rounded-full border border-line bg-cream px-2.5 py-1 text-xs font-medium text-ink">
+            {titleLabels[property.titleType]}
+          </span>
+        </div>
+
+        <div className="mt-auto flex items-end justify-between gap-3 pt-5">
+          <p className="text-xl font-bold text-forest">
+            {formatKES(property.publicPrice)}
+          </p>
+          <span className="text-sm font-semibold text-forest underline-offset-4 group-hover:underline">
+            View plot
+          </span>
+        </div>
       </div>
     </Link>
   );

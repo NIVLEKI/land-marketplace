@@ -4,6 +4,7 @@ import { prisma, publicPropertySelect } from "@/lib/prisma";
 import { formatKES, formatSize, titleLabels } from "@/lib/format";
 import Gallery from "@/components/Gallery";
 import InquiryForm from "@/components/InquiryForm";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 
 export const dynamic = "force-dynamic";
@@ -114,7 +115,11 @@ export default async function PropertyPage({
               The exact location and the owner&apos;s details are shared once your visit is confirmed.
             </p>
             <InquiryForm slug={property.slug} title={property.title} />
+            <WhatsAppButton className="mt-4 lg:hidden" message={`Hello, I am interested in the plot: ${property.title} (${property.area}).`}
+              />
+
           </section>
+          
         </div>
 
         <aside className="hidden lg:block">
@@ -136,6 +141,10 @@ export default async function PropertyPage({
                 <p className="mt-3 text-sm text-muted">
                   We will call you to confirm the date and time.
                 </p>
+                <WhatsAppButton
+                  className="mt-4"
+                  message={`Hello, I am interested in the plot: ${property.title} (${property.area}).`}
+                />
               </>
             )}
           </div>

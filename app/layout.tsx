@@ -24,10 +24,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${display.variable} ${body.variable} min-h-screen bg-cream font-[family-name:var(--font-body)] text-ink antialiased`}
+        className={`${display.variable} ${body.variable} flex min-h-screen flex-col bg-cream font-[family-name:var(--font-body)] text-ink antialiased`}
       >
         <SiteHeader />
-        <main>{children}</main>
+        <main className="flex-1">{children}</main>
         <SiteFooter />
       </body>
     </html>

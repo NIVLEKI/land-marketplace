@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SITE_NAME } from "@/lib/format";
-
+import SiteNav from "@/components/SiteNav";
 // The public header and footer. They hide themselves on every /admin page,
 // so the admin area only shows admin tools.
 
@@ -13,7 +13,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 bg-ink text-cream">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3.5">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link
           href="/"
           className="flex items-center gap-2.5 font-[family-name:var(--font-display)] text-xl font-bold text-cream"
@@ -26,23 +26,7 @@ export function SiteHeader() {
           {SITE_NAME}
         </Link>
 
-        <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-cream">
-          <Link href="/properties" className="py-1 hover:text-glow">
-            Browse land
-          </Link>
-          <Link href="/#how-it-works" className="py-1 hover:text-glow">
-            How we do it
-          </Link>
-          <Link href="/contact" className="py-1 hover:text-glow">
-            Contact
-          </Link>
-          <Link
-            href="/sell"
-            className="rounded-lg bg-forest px-3.5 py-1.5 font-semibold text-cream hover:bg-leaf"
-          >
-            Sell your land
-          </Link>
-        </nav>
+       
       </div>
     </header>
   );

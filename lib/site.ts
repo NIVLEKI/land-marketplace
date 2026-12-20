@@ -2,11 +2,11 @@
 // Used by the contact page and the WhatsApp buttons.
 // These are PLACEHOLDERS until the real numbers are chosen.
 export const CONTACT = {
-  whatsappNumber: "254700000000", // international format, digits only, no plus sign
-  phoneDisplay: "0700 000 000",
-  phoneLink: "+254700000000",
-  email: "hello@example.com",
-  workArea: "Othaya, Chinga and Muirungi, Nyeri County",
+  whatsappNumber: "254717328354", // international format, digits only, no plus sign
+  phoneDisplay: "0717328354",
+  phoneLink: "+254717328354",
+  email: "landlink@gmail.com",
+  workArea: "Kenya, Nyeri and Embu, Laikipia County",
 };
 
 export function whatsappLink(message: string) {

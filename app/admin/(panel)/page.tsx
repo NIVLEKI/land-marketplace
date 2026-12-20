@@ -174,7 +174,7 @@ export default async function AdminPlotsPage({
           No plots match. Change the filters or add a new plot.
         </p>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2">
           {plots.map((p) => {
             const cover = p.images[0];
             return (

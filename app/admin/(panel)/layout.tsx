@@ -12,7 +12,7 @@ export default async function PanelLayout({
   return (
     <div className="min-h-screen bg-cream">
       <header className="sticky top-0 z-40 bg-ink text-cream">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
           <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
             <Link
               href="/admin"
@@ -46,7 +46,7 @@ export default async function PanelLayout({
         </div>
       </header>
 
-      <div className="mx-auto max-w-6xl px-4 pb-16 pt-8">{children}</div>
+      <div className="mx-auto max-w-5xl px-4 pb-16 pt-8">{children}</div>
     </div>
   );
 }

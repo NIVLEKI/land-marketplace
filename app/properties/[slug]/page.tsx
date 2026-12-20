@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { prisma, publicPropertySelect } from "@/lib/prisma";
 import { formatKES, formatSize, titleLabels } from "@/lib/format";
 import Gallery from "@/components/Gallery";
+import InquiryForm from "@/components/InquiryForm";
+
 
 export const dynamic = "force-dynamic";
 
@@ -111,6 +113,7 @@ export default async function PropertyPage({
             <p className="mt-3 max-w-prose text-sm text-muted">
               The exact location and the owner&apos;s details are shared once your visit is confirmed.
             </p>
+            <InquiryForm slug={property.slug} title={property.title} />
           </section>
         </div>
 

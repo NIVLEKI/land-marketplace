@@ -1,6 +1,6 @@
 import Link from "next/link";
 import PropertyCard from "@/components/PropertyCard";
-import ComingSoon from "@/components/ComingSoon";
+
 import { prisma, publicPropertySelect } from "@/lib/prisma";
 import { KENYA_COUNTIES, PRICE_OPTIONS } from "@/lib/format";
 
@@ -234,7 +234,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <ComingSoon />
+      
 
       <section id="how-it-works" className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-16">
         <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold">

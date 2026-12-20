@@ -9,11 +9,21 @@ export const runtime = "nodejs";
 const MAX_BYTES = 4 * 1024 * 1024;
 
 function back(req: Request, message: string, kind: "ok" | "error") {
-  const url = new URL("/admin", req.url);
+  // Return to the page the form was sent from, if it was an admin page
+  let path = "/admin";
+  try {
+    const referer = req.headers.get("referer");
+    if (referer) {
+      const from = new URL(referer);
+      if (from.origin === new URL(req.url).origin && from.pathname.startsWith("/admin")) {
+        path = from.pathname;
+      }
+    }
+  } catch {}
+  const url = new URL(path, req.url);
   url.searchParams.set(kind, message);
   return NextResponse.redirect(url, 303);
 }
-
 export async function POST(req: Request) {
   const form = await req.formData();
 

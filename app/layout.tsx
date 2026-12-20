@@ -11,9 +11,9 @@ const display = Bricolage_Grotesque({
 const body = Public_Sans({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
-  title: `${SITE_NAME} | Land for sale in Othaya, Nyeri`,
+  title: `${SITE_NAME} | Land for sale across Kenya`,
   description:
-    "Land in Othaya, Chinga and Muirungi, visited and checked by our team before you go.",
+    "Buy and sell land across Kenya. Every plot is visited and checked by our team, with no chain of brokers.",
 };
 
 export default function RootLayout({
@@ -46,12 +46,21 @@ export default function RootLayout({
               {SITE_NAME}
             </Link>
 
-            <nav className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm font-medium text-cream">
+            <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-cream">
               <Link href="/properties" className="py-1 hover:text-glow">
-                Browse our available land
+                Browse land
               </Link>
               <Link href="/#how-it-works" className="py-1 hover:text-glow">
                 How we do it
+              </Link>
+              <Link href="/contact" className="py-1 hover:text-glow">
+                Contact
+              </Link>
+              <Link
+                href="/sell"
+                className="rounded-lg bg-forest px-3.5 py-1.5 font-semibold text-cream hover:bg-leaf"
+              >
+                Sell your land
               </Link>
             </nav>
           </div>
@@ -66,22 +75,28 @@ export default function RootLayout({
                 {SITE_NAME}
               </p>
               <p className="mt-1 max-w-sm text-sm text-[#cfc9b6]">
-                Land in Othaya, Chinga and Muirungi, visited and checked by our
-                team before you go.
+                Land across Kenya, visited and checked by our team before you
+                buy.
               </p>
             </div>
             <nav className="flex flex-col gap-2 text-sm font-medium text-cream">
               <Link href="/properties" className="hover:text-glow">
-                Browse our available land
+                Browse land
+              </Link>
+              <Link href="/sell" className="hover:text-glow">
+                Sell your land
               </Link>
               <Link href="/#how-it-works" className="hover:text-glow">
                 How we do it
+              </Link>
+              <Link href="/contact" className="hover:text-glow">
+                Contact
               </Link>
             </nav>
           </div>
           <div className="border-t border-white/10">
             <div className="mx-auto max-w-6xl px-4 py-4 text-xs text-[#cfc9b6]">
-              Note that this is a Demo build. All listings shown are fictional test data. Questions to 0717328354 - Kelvin_Dev
+              Demo build. All listings shown are fictional test data.
             </div>
           </div>
         </footer>

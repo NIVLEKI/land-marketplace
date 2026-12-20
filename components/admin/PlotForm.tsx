@@ -1,5 +1,6 @@
 import type { Property } from "@prisma/client";
 import { savePlot } from "@/lib/admin-actions";
+import { KENYA_COUNTIES } from "@/lib/format";
 
 const TITLE_TYPES = ["TITLE_DEED", "LEASE", "ALLOTMENT_LETTER", "OTHER"];
 const STATUSES = ["PENDING", "AVAILABLE", "UNDER_OFFER", "SOLD"];
@@ -40,13 +41,17 @@ export default function PlotForm({
           <textarea name="description" rows={3} defaultValue={plot?.description ?? ""} className={input} />
         </label>
 
-        <label className={label}>
-          County
-          <input name="county" defaultValue={plot?.county ?? "Nyeri"} className={input} />
+          <label className={label}>County
+          <select name="county" required defaultValue={plot?.county ?? ""} className={input}>
+            <option value="" disabled>Choose a county</option>
+            {KENYA_COUNTIES.map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
         </label>
         <label className={label}>
           Town
-          <input name="town" defaultValue={plot?.town ?? "Othaya"} className={input} />
+          <input name="town" defaultValue={plot?.town ?? ""} className={input} />
         </label>
         <label className={label}>
           Area (e.g. Chinga)

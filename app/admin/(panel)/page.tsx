@@ -3,6 +3,8 @@ import { prisma } from "@/lib/prisma";
 import { deletePlot, setBookingStatus } from "@/lib/admin-actions";
 import ConfirmButton from "@/components/admin/ConfirmButton";
 import StatusBadge from "@/components/admin/StatusBadge";
+import InquiriesCard from "@/components/admin/InquiriesCard";
+import PendingListingsCard from "@/components/admin/PendingListingsCard";
 
 export const dynamic = "force-dynamic";
 
@@ -178,7 +180,8 @@ export default async function AdminDashboard({
           )}
         </Card>
       </div>
-
+      <PendingListingsCard />
+      <InquiriesCard />
       <Card title={`Plots (${properties.length})`}>
         <ul className="divide-y divide-[#E0D9C5]">
           {properties.map((p) => (

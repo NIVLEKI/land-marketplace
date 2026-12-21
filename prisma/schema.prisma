@@ -34,6 +34,9 @@ enum BookingStatus {
   CONFIRMED
   COMPLETED
   CANCELLED
+  REQUESTED
+  QUOTED
+  PAID  
 }
 
 model User {
@@ -78,6 +81,8 @@ model Property {
   images    PropertyImage[]
   bookings  VisitBooking[]
   inquiries Inquiry[]
+  quotes    Quote[]
+  payments  Payment[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -103,6 +108,8 @@ model VisitBooking {
   buyerEmail String?
   visitDate  DateTime
   status     BookingStatus @default(REQUESTED)
+  quotes   Quote[]
+  payments Payment[]
   // Proof we introduced this buyer to this property
   acceptedTerms Boolean    @default(false)
   createdAt  DateTime      @default(now())
@@ -225,29 +232,3 @@ model Payment {
 
   @@index([status, createdAt])
 }
-
-// ============================================================
-// FOUR SMALL EDITS to models that are already in the file
-// ============================================================
-//
-// 1. In "enum BookingStatus", add two values so it reads:
-//
-//    enum BookingStatus {
-//      REQUESTED
-//      QUOTED
-//      PAID
-//      CONFIRMED
-//      COMPLETED
-//      CANCELLED
-//    }
-//
-// 2. In "model Property", add these two lines next to the other relation lines
-//    (for example under "inquiries Inquiry[]"):
-//
-//      quotes   Quote[]
-//      payments Payment[]
-//
-// 3. In "model VisitBooking", add the same two lines anywhere inside the model:
-//
-//      quotes   Quote[]
-//      payments Payment[]

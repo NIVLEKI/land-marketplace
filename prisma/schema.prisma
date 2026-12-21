@@ -117,3 +117,137 @@ model Inquiry {
   message    String
   createdAt  DateTime @default(now())
 }
+
+enum FeeCategory {
+  COMMISSION
+  VISIT_FEE
+  DEPOSIT
+  VERIFICATION
+  SERVICE
+  OTHER
+}
+
+enum FeePayer {
+  BUYER
+  SELLER
+}
+
+enum FeeMethod {
+  FLAT
+  PERCENT
+}
+
+enum CommissionMode {
+  DEDUCT_FROM_SELLER
+  ADD_TO_PRICE
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  CANCELLED
+}
+
+enum PaymentSource {
+  MPESA_STK
+  MANUAL
+}
+
+// The editable fee dataset. Nothing here is shown on the public site.
+model FeeRule {
+  id        String      @id @default(cuid())
+  name      String
+  category  FeeCategory
+  payer     FeePayer
+  method    FeeMethod
+  value     Float // KES when FLAT, percent when PERCENT
+  minAmount Int?
+  maxAmount Int?
+  county    String? // empty means the rule applies everywhere
+  active    Boolean     @default(true)
+  notes     String?
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([category, active])
+}
+
+// A saved quote. The lines are a snapshot, so later rule changes never alter old quotes.
+model Quote {
+  id             String         @id @default(cuid())
+  propertyId     String?
+  property       Property?      @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+  bookingId      String?
+  booking        VisitBooking?  @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  plotTitle      String
+  clientName     String?
+  clientPhone    String?
+  ownerPrice     Int
+  commissionMode CommissionMode @default(DEDUCT_FROM_SELLER)
+  lines          Json
+  buyerTotal     Int
+  sellerNet      Int
+  ourRevenue     Int
+  notes          String?
+  sentAt         DateTime?
+  createdAt      DateTime       @default(now())
+  payments       Payment[]
+
+  @@index([createdAt])
+}
+
+// Every payment, from M-Pesa or recorded by hand. It stays even if a plot is deleted.
+model Payment {
+  id                String        @id @default(cuid())
+  source            PaymentSource @default(MPESA_STK)
+  status            PaymentStatus @default(PENDING)
+  amount            Int
+  phone             String?
+  purpose           String
+  propertyId        String?
+  property          Property?     @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+  bookingId         String?
+  booking           VisitBooking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  quoteId           String?
+  quote             Quote?        @relation(fields: [quoteId], references: [id], onDelete: SetNull)
+  plotTitle         String?
+  payerName         String?
+  mpesaReceipt      String?       @unique
+  merchantRequestId String?
+  checkoutRequestId String?       @unique
+  resultCode        Int?
+  resultDesc        String?
+  rawCallback       Json?
+  notes             String?
+  createdAt         DateTime      @default(now())
+  paidAt            DateTime?
+
+  @@index([status, createdAt])
+}
+
+// ============================================================
+// FOUR SMALL EDITS to models that are already in the file
+// ============================================================
+//
+// 1. In "enum BookingStatus", add two values so it reads:
+//
+//    enum BookingStatus {
+//      REQUESTED
+//      QUOTED
+//      PAID
+//      CONFIRMED
+//      COMPLETED
+//      CANCELLED
+//    }
+//
+// 2. In "model Property", add these two lines next to the other relation lines
+//    (for example under "inquiries Inquiry[]"):
+//
+//      quotes   Quote[]
+//      payments Payment[]
+//
+// 3. In "model VisitBooking", add the same two lines anywhere inside the model:
+//
+//      quotes   Quote[]
+//      payments Payment[]

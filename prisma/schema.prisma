@@ -34,7 +34,6 @@ enum BookingStatus {
   CONFIRMED
   COMPLETED
   CANCELLED
-  REQUESTED
   QUOTED
   PAID  
 }

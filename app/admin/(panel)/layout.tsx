@@ -27,6 +27,9 @@ export default async function PanelLayout({
               <Link href="/admin/requests" className="py-1 hover:text-glow">
                 Requests
               </Link>
+              <Link href="/admin/fees" className="py-1 hover:text-glow">
+                Fees
+              </Link>
               <Link href="/admin/properties/new" className="py-1 hover:text-glow">
                 New plot
               </Link>

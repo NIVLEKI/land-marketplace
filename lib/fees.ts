@@ -73,18 +73,27 @@ export function buildLines(
   }));
 }
 
-export function computeTotals(ownerPrice: number, lines: QuoteLine[]) {
+// ownerPrice  = what the owner agreed with us
+// listedPrice = the price buyers see on the site (defaults to the owner price)
+export function computeTotals(
+  ownerPrice: number,
+  lines: QuoteLine[],
+  listedPrice: number = ownerPrice
+) {
   const sum = (items: QuoteLine[]) => items.reduce((total, l) => total + l.amount, 0);
 
   const buyerFees = sum(lines.filter((l) => l.payer === "BUYER"));
   const sellerFees = sum(lines.filter((l) => l.payer === "SELLER"));
-  const ourRevenue = sum(lines.filter((l) => l.revenue));
+
+  // Margin already built into the listed price (listed price minus owner price)
+  const builtIn = listedPrice - ownerPrice;
 
   return {
     buyerFees,
     sellerFees,
-    buyerTotal: ownerPrice + buyerFees, // what the buyer pays in total
-    sellerNet: ownerPrice - sellerFees, // what the seller receives
-    ourRevenue,
+    builtIn,
+    buyerTotal: listedPrice + buyerFees, // buyers always start from the price they saw on the site
+    sellerNet: ownerPrice - sellerFees, // the seller always starts from the price agreed with the owner
+    ourRevenue: builtIn + sum(lines.filter((l) => l.revenue)),
   };
 }

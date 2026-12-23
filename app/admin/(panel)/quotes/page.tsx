@@ -71,6 +71,11 @@ export default async function QuotesPage({
           {quotes.map((q) => {
             const lines = Array.isArray(q.lines) ? (q.lines as unknown as QuoteLine[]) : [];
             const totals = { buyerTotal: q.buyerTotal, sellerNet: q.sellerNet };
+            // The price the buyer saw is what is left of the buyer total after the buyer fees
+            const buyerFees = lines
+              .filter((l) => l.payer === "BUYER")
+              .reduce((sum, l) => sum + l.amount, 0);
+            const listedPrice = q.buyerTotal - buyerFees;
             const audiences = (["BUYER", "SELLER"] as const).filter((a) =>
               lines.some((l) => l.payer === a && l.amount > 0)
             );
@@ -132,6 +137,13 @@ export default async function QuotesPage({
                             <td className="py-2 text-muted">Plot</td>
                             <td className="py-2 text-right">{formatKES(q.ownerPrice)}</td>
                           </tr>
+                          {listedPrice !== q.ownerPrice && (
+                            <tr className="border-t border-line">
+                              <td className="py-2">Listed price on the site</td>
+                              <td className="py-2 text-muted">Buyer sees</td>
+                              <td className="py-2 text-right">{formatKES(listedPrice)}</td>
+                            </tr>
+                          )}
                           {lines.map((l, i) => (
                             <tr key={i} className="border-t border-line">
                               <td className="py-2">
@@ -165,6 +177,7 @@ export default async function QuotesPage({
                         clientName: q.clientName ?? "",
                         plotTitle: q.plotTitle,
                         ownerPrice: q.ownerPrice,
+                        listedPrice,
                         lines,
                         totals,
                       });

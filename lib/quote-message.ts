@@ -16,10 +16,11 @@ export function buildQuoteMessage(input: {
   clientName: string;
   plotTitle: string;
   ownerPrice: number;
+  listedPrice: number;
   lines: QuoteLine[];
   totals: { buyerTotal: number; sellerNet: number };
 }): string {
-  const { audience, clientName, plotTitle, ownerPrice, lines, totals } = input;
+  const { audience, clientName, plotTitle, ownerPrice, listedPrice, lines, totals } = input;
   const name = clientName.trim() || "there";
   const mine = lines.filter((l) => l.payer === audience && l.amount > 0);
 
@@ -30,7 +31,7 @@ export function buildQuoteMessage(input: {
       `Thank you for your interest in ${plotTitle}.`,
       "",
       "Here is your quote:",
-      `- Plot price: ${formatKES(ownerPrice)}`,
+      `- Plot price: ${formatKES(listedPrice)}`,
       ...mine.map((l) => `- ${l.label.trim() || "Fee"}: ${formatKES(l.amount)}`),
       `Total: ${formatKES(totals.buyerTotal)}`,
       "",

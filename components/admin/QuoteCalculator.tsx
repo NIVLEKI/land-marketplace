@@ -44,7 +44,10 @@ export default function QuoteCalculator({ plot, booking, rules, action }: Props)
   const [notes, setNotes] = useState("");
   const [audience, setAudience] = useState<Payer>(booking ? "BUYER" : "SELLER");
 
-  const totals = useMemo(() => computeTotals(plot.ownerPrice, lines), [plot.ownerPrice, lines]);
+  const totals = useMemo(
+    () => computeTotals(plot.ownerPrice, lines, plot.publicPrice),
+    [plot.ownerPrice, plot.publicPrice, lines]
+  );
 
   const message = useMemo(
     () =>
@@ -53,10 +56,11 @@ export default function QuoteCalculator({ plot, booking, rules, action }: Props)
         clientName,
         plotTitle: plot.title,
         ownerPrice: plot.ownerPrice,
+        listedPrice: plot.publicPrice,
         lines,
         totals,
       }),
-    [audience, clientName, plot.title, plot.ownerPrice, lines, totals]
+    [audience, clientName, plot.title, plot.ownerPrice, plot.publicPrice, lines, totals]
   );
 
   const whatsapp = toWhatsAppNumber(clientPhone);
@@ -138,8 +142,8 @@ export default function QuoteCalculator({ plot, booking, rules, action }: Props)
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           {(
             [
-              ["DEDUCT_FROM_SELLER", "Taken from the seller's proceeds", "The listed price stays the owner's real price."],
-              ["ADD_TO_PRICE", "Added to the price", "The buyer pays the owner price plus the commission."],
+              ["DEDUCT_FROM_SELLER", "Taken from the seller's proceeds", "The buyer pays the listed price for the plot."],
+              ["ADD_TO_PRICE", "Charged to the buyer on top", "The commission is added to the buyer total, above the listed price."],
             ] as const
           ).map(([value, title, hint]) => (
             <label
@@ -263,6 +267,16 @@ export default function QuoteCalculator({ plot, booking, rules, action }: Props)
             <dd className="mt-1 text-xl font-bold text-forest">{formatKES(totals.ourRevenue)}</dd>
           </div>
         </dl>
+
+        {totals.builtIn !== 0 && (
+          <p className="mt-3 rounded-xl border border-forest/40 bg-cream p-3 text-sm text-ink">
+            The listed price of this plot is {formatKES(plot.publicPrice)} and the owner price is{" "}
+            {formatKES(plot.ownerPrice)}. The difference, {formatKES(totals.builtIn)}, is already built
+            into the listed price and is included in our revenue above.
+            {lines.some((l) => l.category === "COMMISSION" && l.amount > 0) &&
+              " A commission line is also active, so check that you are not charging twice."}
+          </p>
+        )}
       </section>
 
       <section className="rounded-2xl border border-line bg-sand p-5">

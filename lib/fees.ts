@@ -24,6 +24,7 @@ export type QuoteLine = {
   amount: number;
   revenue: boolean; // true when the money is ours, false for pass-through costs
   ruleId?: string;
+  category?: string;
 };
 
 // What one rule comes to for a given price, after the minimum and maximum
@@ -68,6 +69,7 @@ export function buildLines(
     amount: ruleAmount(rule, price),
     revenue: true,
     ruleId: rule.id,
+    category: rule.category,
   }));
 }
 

@@ -53,12 +53,20 @@ export default async function PendingListingsCard() {
                     Sent on {p.createdAt.toLocaleDateString("en-GB")}
                   </p>
                 </div>
-                <Link
-                  href={`/admin/properties/${p.slug}/edit`}
-                  className="rounded-lg border border-[#1B4D2E] px-3 py-1.5 text-sm font-medium text-[#1B4D2E] hover:bg-[#DDE8D3]"
-                >
-                  Review and publish
-                </Link>
+                <div className="flex flex-col gap-2">
+                  <Link
+                    href={`/admin/properties/${p.slug}/edit`}
+                    className="rounded-lg border border-[#1B4D2E] px-3 py-1.5 text-center text-sm font-medium text-[#1B4D2E] hover:bg-[#DDE8D3]"
+                  >
+                    Review and publish
+                  </Link>
+                  <Link
+                    href={`/admin/quotes/new?plot=${p.slug}`}
+                    className="rounded-lg bg-[#1B4D2E] px-3 py-1.5 text-center text-sm font-medium text-white"
+                  >
+                    Create quote
+                  </Link>
+                </div>
               </div>
             </li>
           ))}

@@ -7,6 +7,8 @@ const STYLES: Record<string, string> = {
   CONFIRMED: "bg-[#DDE8D3] text-[#1B4D2E]",
   COMPLETED: "bg-[#1B4D2E] text-white",
   CANCELLED: "bg-[#EDEAE0] text-[#8B1E1E]",
+  QUOTED: "bg-[#F3E7C2] text-[#5C4A12]",
+  PAID: "bg-[#2F7D4A] text-white",
 };
 
 export default function StatusBadge({ status }: { status: string }) {

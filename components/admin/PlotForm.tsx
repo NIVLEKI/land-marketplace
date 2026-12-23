@@ -85,7 +85,7 @@ export default function PlotForm({
         </label>
         <label className={label}>
           Your commission (KES)
-          <input name="commission" type="number" required defaultValue={plot?.commission ?? 200000} className={input} />
+          <input name="commission" type="number" required defaultValue={plot?.commission ?? 0} className={input} />
         </label>
 
         <p className="text-sm text-[#55584F] md:col-span-2">

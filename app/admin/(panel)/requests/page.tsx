@@ -5,11 +5,18 @@ import { prisma } from "@/lib/prisma";
 import { isAdmin } from "@/lib/auth";
 import ConfirmButton from "@/components/admin/ConfirmButton";
 import StatusBadge from "@/components/admin/StatusBadge";
+import { formatKES } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
-const BOOKING_STATUSES: BookingStatus[] = ["REQUESTED", "CONFIRMED", "COMPLETED", "CANCELLED"];
-
+const BOOKING_STATUSES: BookingStatus[] = [
+  "REQUESTED",
+  "QUOTED",
+  "PAID", 
+  "CONFIRMED",
+  "COMPLETED",
+  "CANCELLED"
+];
 export default async function RequestsPage({
   searchParams,
 }: {
@@ -39,8 +46,11 @@ export default async function RequestsPage({
 
   const [bookings, inquiries] = await Promise.all([
     prisma.visitBooking.findMany({
-      orderBy: [{ status: "asc" }, { visitDate: "asc" }],
-      include: { property: { select: { title: true, slug: true } } },
+      orderBy: { createdAt: "desc" },
+      include: {
+        property: { select: { title: true, slug: true } },
+        quotes: { orderBy: { createdAt: "desc" }, take: 1 },
+      },
     }),
     prisma.inquiry.findMany({
       orderBy: { createdAt: "desc" },
@@ -94,7 +104,19 @@ export default async function RequestsPage({
                   </div>
                   <StatusBadge status={b.status} />
                 </div>
-
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+                  <p className="text-muted">
+                    {b.quotes[0]
+                      ? `Last quote: buyer pays ${formatKES(b.quotes[0].buyerTotal)}`
+                      : "No quote yet"}
+                  </p>
+                  <Link
+                    href={`/admin/quotes/new?booking=${b.id}`}
+                    className="rounded-lg border border-forest px-3 py-1.5 font-semibold text-forest hover:bg-mint"
+                  >
+                    {b.quotes[0] ? "New quote" : "Create quote"}
+                  </Link>
+                </div>
                 <form action={updateStatus} className="mt-3 flex gap-2">
                   <input type="hidden" name="id" value={b.id} />
                   <select

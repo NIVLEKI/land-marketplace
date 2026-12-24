@@ -31,11 +31,11 @@ enum TitleType {
 
 enum BookingStatus {
   REQUESTED
+  QUOTED
+  PAID
   CONFIRMED
   COMPLETED
   CANCELLED
-  QUOTED
-  PAID  
 }
 
 model User {
@@ -46,7 +46,23 @@ model User {
   role      Role     @default(BUYER)
   createdAt DateTime @default(now())
 
-  properties Property[] @relation("OwnerProperties")
+  // Membership: one account per person, for buying and selling
+  passwordHash String?
+  phoneKey     String?   @unique // phone in one standard form, so the same number is never registered twice
+  wantsToBuy   Boolean   @default(false)
+  wantsToSell  Boolean   @default(false)
+  onboardedAt  DateTime?
+  lastLoginAt  DateTime?
+  failedLogins Int       @default(0)
+  lockedUntil  DateTime?
+
+  properties    Property[]     @relation("OwnerProperties")
+  sessions      Session[]
+  notifications Notification[]
+  bookings      VisitBooking[]
+  quotes        Quote[]
+  payments      Payment[]
+  inquiries     Inquiry[]
 }
 
 model Property {
@@ -74,6 +90,10 @@ model Property {
   verifiedAt   DateTime?
   visitReport  String?   // access road, water, power, beacons, neighbours
   isDemo       Boolean   @default(false)
+
+  // Set when a sale is completed. Private record, never shown on the site.
+  soldAt      DateTime?
+  soldQuoteId String?
 
   ownerId   String?
   owner     User?    @relation("OwnerProperties", fields: [ownerId], references: [id])
@@ -107,10 +127,13 @@ model VisitBooking {
   buyerEmail String?
   visitDate  DateTime
   status     BookingStatus @default(REQUESTED)
-  quotes   Quote[]
-  payments Payment[]
   // Proof we introduced this buyer to this property
   acceptedTerms Boolean    @default(false)
+  statusReason  String?
+  userId        String?
+  user          User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+  quotes        Quote[]
+  payments      Payment[]
   createdAt  DateTime      @default(now())
 }
 
@@ -121,6 +144,8 @@ model Inquiry {
   name       String
   phone      String
   message    String
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
   createdAt  DateTime @default(now())
 }
 
@@ -197,6 +222,12 @@ model Quote {
   ourRevenue     Int
   notes          String?
   sentAt         DateTime?
+  status          QuoteStatus  @default(DRAFT)
+  purpose         QuotePurpose @default(VISIT)
+  statusReason    String?
+  statusChangedAt DateTime?
+  userId          String?
+  user            User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
   createdAt      DateTime       @default(now())
   payments       Payment[]
 
@@ -226,8 +257,58 @@ model Payment {
   resultDesc        String?
   rawCallback       Json?
   notes             String?
+  userId            String?
+  user              User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
   createdAt         DateTime      @default(now())
   paidAt            DateTime?
 
   @@index([status, createdAt])
+}
+
+enum QuoteStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  COMPLETED
+  CANCELLED
+  SUPERSEDED
+}
+
+enum QuotePurpose {
+  VISIT // a visit or handling quote
+  SALE // the quote for the sale itself. Completing it closes the plot.
+}
+
+// A login session. Only a hash of the cookie value is stored.
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+// Messages shown in a member's dashboard
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      String
+  title     String
+  body      String
+  href      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, readAt])
+}
+
+// Admin-editable settings, for example how many hours the SOLD mark stays up
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
 }

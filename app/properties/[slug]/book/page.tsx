@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { redirect } from "next/navigation";
+import { getMember } from "@/lib/member";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +18,11 @@ export default async function BookPage({
 }) {
   const { slug } = await params;
   const { sent, error } = await searchParams;
+
+  const member = await getMember();
+  if (!member) {
+    redirect(`/login?next=${encodeURIComponent(`/properties/${slug}/book`)}`);
+  }
 
   const property = await prisma.property.findUnique({
     where: { slug },

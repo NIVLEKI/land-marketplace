@@ -60,6 +60,12 @@ export function SiteFooter() {
           <Link href="/contact" className="hover:text-glow">
             Contact
           </Link>
+          <Link href="/login" className="hover:text-glow">
+            Sign in
+          </Link>
+          <Link href="/register" className="hover:text-glow">
+            Register
+          </Link>
         </nav>
       </div>
       <div className="border-t border-white/10">

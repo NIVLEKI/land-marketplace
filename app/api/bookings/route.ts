@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getMember } from "@/lib/member";
 
 export const runtime = "nodejs";
 
@@ -7,9 +8,16 @@ export async function POST(req: Request) {
   const form = await req.formData();
 
   const slug = String(form.get("slug") ?? "");
-  const name = String(form.get("name") ?? "").trim();
-  const phone = String(form.get("phone") ?? "").trim();
-  const email = String(form.get("email") ?? "").trim() || null;
+  const member = await getMember();
+  if (!member) {
+    return NextResponse.redirect(
+      new URL(`/login?next=${encodeURIComponent(`/properties/${slug}/book`)}`, req.url),
+      303
+    );
+  }
+  const name = member.name;
+  const phone = member.phone ?? "";
+  const email = member.email;
   const visitDate = String(form.get("visitDate") ?? "");
   const terms = form.get("terms") === "on";
 
@@ -38,6 +46,7 @@ export async function POST(req: Request) {
 
   await prisma.visitBooking.create({
     data: {
+      userId: member.id,
       propertyId: property.id,
       buyerName: name,
       buyerPhone: phone,

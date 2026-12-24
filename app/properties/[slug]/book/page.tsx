@@ -95,28 +95,14 @@ export default async function BookPage({
         >
           <input type="hidden" name="slug" value={slug} />
 
-          <label className="block text-sm font-semibold text-ink">
-            Full name
-            <input name="name" type="text" required autoComplete="name" className={field} />
-          </label>
-
-          <label className="block text-sm font-semibold text-ink">
-            Phone number (for confirmation)
-            <input
-              name="phone"
-              type="tel"
-              required
-              autoComplete="tel"
-              placeholder="0712 345 678"
-              className={field}
-            />
-          </label>
-
-          <label className="block text-sm font-semibold text-ink">
-            Email (optional)
-            <input name="email" type="email" autoComplete="email" className={field} />
-          </label>
-
+          <div className="rounded-xl border border-line bg-cream p-3.5 text-sm">
+            <p className="text-muted">Booking as</p>
+            <p className="mt-0.5 font-semibold text-ink">{member.name}</p>
+            <p className="text-ink">
+              {member.phone}
+              {member.email ? `, ${member.email}` : ""}
+            </p>
+          </div>
           <label className="block text-sm font-semibold text-ink">
             Preferred visit date
             <input name="visitDate" type="date" min={today} required className={field} />

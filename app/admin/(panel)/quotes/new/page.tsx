@@ -72,12 +72,15 @@ export default async function NewQuotePage({
 
     const property = await prisma.property.findUnique({
       where: { id: propertyId },
-      select: { id: true, title: true, ownerPrice: true, publicPrice: true },
+      select: { id: true, title: true, ownerPrice: true, publicPrice: true, ownerId: true },
     });
     if (!property) return fail("That plot was not found");
 
     // Both prices always come from the database, never from the browser
     const totals = computeTotals(property.ownerPrice, lines, property.publicPrice);
+    const bookingRow = bookingRef
+      ? await prisma.visitBooking.findUnique({ where: { id: bookingRef }, select: { userId: true } })
+      : null;
 
     const quote = await prisma.quote.create({
       data: {
@@ -93,6 +96,7 @@ export default async function NewQuotePage({
         sellerNet: totals.sellerNet,
         ourRevenue: totals.ourRevenue,
         notes,
+        userId: bookingRow?.userId ?? property.ownerId,
       },
     });
 

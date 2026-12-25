@@ -38,7 +38,7 @@ export async function POST(req: Request) {
 
   const property = await prisma.property.findUnique({
     where: { slug },
-    select: { id: true, status: true },
+    select: { id: true, title: true, status: true },
   });
   if (!property || property.status === "PENDING" || property.status === "SOLD") {
     return fail("This plot is not available for visits");

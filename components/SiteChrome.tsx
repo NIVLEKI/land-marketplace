@@ -7,7 +7,11 @@ import SiteNav from "@/components/SiteNav";
 // The public header and footer. They hide themselves on every /admin page,
 // so the admin area only shows admin tools.
 
-export function SiteHeader() {
+export function SiteHeader({
+  member,
+}: {
+  member: { name: string; unread: number } | null;
+}) {
   const pathname = usePathname();
   if (pathname?.startsWith("/admin")) return null;
 

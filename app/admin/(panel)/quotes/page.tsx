@@ -18,13 +18,27 @@ export default async function QuotesPage({
 }) {
   const { ok, error, open } = await searchParams;
 
-  async function markSent(form: FormData) {
-    "use server";
-    if (!(await isAdmin())) redirect("/admin/login");
-    const id = String(form.get("id") ?? "");
-    await prisma.quote.update({ where: { id }, data: { sentAt: new Date() } });
-    redirect(`/admin/quotes?ok=${encodeURIComponent("Marked as sent")}&open=${id}`);
+async function markSent(form: FormData) {
+  "use server";
+  if (!(await isAdmin())) redirect("/admin/login");
+  const id = String(form.get("id") ?? "");
+  const quote = await prisma.quote.update({
+    where: { id },
+    data: { sentAt: new Date(), status: "SENT", statusChangedAt: new Date() },
+  });
+  if (quote.userId) {
+    await prisma.notification.create({
+      data: {
+        userId: quote.userId,
+        kind: "QUOTE_SENT",
+        title: "You have a new quote",
+        body: `We have sent you a quote for ${quote.plotTitle}.`,
+        href: quote.bookingId ? "/account/visits" : "/account/land",
+      },
+    });
   }
+  redirect(`/admin/quotes?ok=${encodeURIComponent("Marked as sent")}&open=${id}`);
+}
 
   async function deleteQuote(form: FormData) {
     "use server";

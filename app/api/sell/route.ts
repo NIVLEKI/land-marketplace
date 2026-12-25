@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { KENYA_COUNTIES, formatSize } from "@/lib/format";
+import { getMember } from "@/lib/member";
 
 export const runtime = "nodejs";
 
@@ -64,13 +65,24 @@ export async function POST(req: Request) {
     return bad("Please confirm that you own the land or are authorised to sell it");
   }
 
-  // Reuse the same person if they have submitted before with the same email
+const member = await getMember();
+let owner: { id: string };
+
+if (member) {
+  // A signed-in member sells under their own account
+  owner = member;
+  await prisma.user.update({ where: { id: member.id }, data: { wantsToSell: true } });
+} else {
   const existing = email ? await prisma.user.findUnique({ where: { email } }) : null;
-  const owner =
+  if (existing?.passwordHash) {
+    return bad("This email has an account. Please sign in to send your land details.");
+  }
+  owner =
     existing ??
     (await prisma.user.create({
       data: { name, phone, email: email || null, role: "OWNER" },
     }));
+}
 
   const title = `${formatSize(sizeAcres)} plot in ${town}, ${county}`;
 

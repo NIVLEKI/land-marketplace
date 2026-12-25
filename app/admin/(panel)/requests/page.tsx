@@ -89,7 +89,10 @@ export default async function RequestsPage({
                       </a>
                     </p>
                     {b.buyerEmail && <p className="text-muted">{b.buyerEmail}</p>}
-                    <p className="mt-1 text-muted">
+                    <p className="text-xs text-muted">
+                      {b.userId ? "Registered member" : "No account (older request)"}
+                    </p>
+                                        <p className="mt-1 text-muted">
                       <Link
                         href={`/admin/properties/${b.property.slug}/edit`}
                         className="text-forest underline"

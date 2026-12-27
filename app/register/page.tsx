@@ -16,7 +16,7 @@ export default async function RegisterPage({
   searchParams: Promise<{ next?: string }>;
 }) {
   const { next } = await searchParams;
-  const target = safeNext(next);
+  const target = safeNext(next, "/account");
 
   const member = await getMember();
   if (member) redirect(target);

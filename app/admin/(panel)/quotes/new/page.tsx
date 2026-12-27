@@ -72,9 +72,10 @@ export default async function NewQuotePage({
 
     const property = await prisma.property.findUnique({
       where: { id: propertyId },
-      select: { id: true, title: true, ownerPrice: true, publicPrice: true, ownerId: true },
+      select: { id: true, title: true, ownerPrice: true, publicPrice: true, ownerId: true, status: true },
     });
     if (!property) return fail("That plot was not found");
+    if (property.status === "SOLD") return fail("This plot has been sold, so no new quote can be made for it");
 
     // Both prices always come from the database, never from the browser
     const totals = computeTotals(property.ownerPrice, lines, property.publicPrice);
@@ -90,6 +91,7 @@ export default async function NewQuotePage({
         clientName,
         clientPhone,
         ownerPrice: property.ownerPrice,
+        purpose: bookingRef ? "VISIT" : "SALE",
         commissionMode: mode,
         lines: lines as unknown as Prisma.InputJsonValue,
         buyerTotal: totals.buyerTotal,

@@ -3,7 +3,7 @@ import { savePlot } from "@/lib/admin-actions";
 import { KENYA_COUNTIES } from "@/lib/format";
 
 const TITLE_TYPES = ["TITLE_DEED", "LEASE", "ALLOTMENT_LETTER", "OTHER"];
-const STATUSES = ["PENDING", "AVAILABLE", "UNDER_OFFER", "SOLD"];
+const STATUSES = ["PENDING", "AVAILABLE", "UNDER_OFFER"];
 
 export default function PlotForm({
   plot,

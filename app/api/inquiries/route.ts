@@ -41,7 +41,7 @@ export async function POST(req: Request) {
     where: { slug },
     select: { id: true, status: true },
   });
-  if (!property || property.status === "PENDING") {
+  if (!property || property.status === "PENDING" || property.status === "SOLD") {
     return NextResponse.json({ error: "This plot was not found" }, { status: 404 });
   }
 

@@ -56,6 +56,15 @@ export async function POST(req: Request) {
       status: "REQUESTED",
     },
   });
+  await prisma.notification.create({
+  data: {
+    userId: member.id,
+    kind: "BOOKING_RECEIVED",
+    title: "Visit request received",
+    body: `We received your request to visit ${property.title}. Our team will contact you to confirm the details.`,
+    href: "/account/visits",
+  },
+});
 
   return NextResponse.redirect(new URL(`${bookPage}?sent=1`, req.url), 303);
 }

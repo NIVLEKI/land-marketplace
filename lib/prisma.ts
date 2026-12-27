@@ -26,6 +26,7 @@ export const publicPropertySelect = {
   verifiedAt: true,
   visitReport: true,
   isDemo: true,
+  soldAt: true,
   images: {
     orderBy: { sortOrder: "asc" },
     select: { id: true, url: true, caption: true },

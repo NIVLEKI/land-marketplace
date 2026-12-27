@@ -6,6 +6,7 @@ import ConfirmButton from "@/components/admin/ConfirmButton";
 import StatusBadge from "@/components/admin/StatusBadge";
 import PendingListingsCard from "@/components/admin/PendingListingsCard";
 import { formatKES, formatSize, titleLabels } from "@/lib/format";
+import { markPlotSoldAction } from "@/lib/sale-actions";
 
 export const dynamic = "force-dynamic";
 

@@ -63,6 +63,7 @@ model User {
   quotes        Quote[]
   payments      Payment[]
   inquiries     Inquiry[]
+  reservations  Reservation[]
 }
 
 model Property {
@@ -94,6 +95,7 @@ model Property {
   // Set when a sale is completed. Private record, never shown on the site.
   soldAt      DateTime?
   soldQuoteId String?
+  reservations Reservation[]
 
   ownerId   String?
   owner     User?    @relation("OwnerProperties", fields: [ownerId], references: [id])
@@ -132,6 +134,7 @@ model VisitBooking {
   statusReason  String?
   userId        String?
   user          User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+  reservations  Reservation[]
   quotes        Quote[]
   payments      Payment[]
   createdAt  DateTime      @default(now())
@@ -311,4 +314,32 @@ model Setting {
   key       String   @id
   value     String
   updatedAt DateTime @updatedAt
+}
+
+enum ReservationStatus {
+  QUEUED // on the waiting list
+  ACTIVE // the plot is held for this buyer
+  EXPIRED // the hold ran out
+  RELEASED // ended by the team or by the member
+  COMPLETED // this buyer bought the plot
+  LOST // the plot was sold to someone else
+}
+
+// One buyer at a time can hold a plot (ACTIVE). Others wait in line (QUEUED).
+model Reservation {
+  id          String            @id @default(cuid())
+  propertyId  String
+  property    Property          @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookingId   String?
+  booking     VisitBooking?     @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  status      ReservationStatus @default(QUEUED)
+  expiresAt   DateTime?
+  note        String?
+  createdAt   DateTime          @default(now())
+  activatedAt DateTime?
+  endedAt     DateTime?
+
+  @@index([status, expiresAt])
 }
